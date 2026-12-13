@@ -213,6 +213,9 @@
     </changeSet>
 
     <changeSet id="140820240842BAH4061" author="Bahmni">
+        <preConditions onFail="MARK_RAN" onError="MARK_RAN">
+            <viewExists viewName="concept_reference_term_map_view"/>
+        </preConditions>
         <update tableName="medication_administration">
             <column name="status"
                     valueComputed="(CASE
@@ -272,5 +275,16 @@
         <addForeignKeyConstraint baseTableName="medication_administration_note" baseColumnNames="status_reason_concept_id"
                                  constraintName="med_admin_note_status_reason_fk"
                                  referencedTableName="concept" referencedColumnNames="concept_id"/>
+    </changeSet>
+
+    <changeSet id="202612121440-change-dosing-instructions-column-name" author="angshu" >
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="medication_administration"/>
+            <columnExists tableName="medication_administration" columnName="dosing_instructions"/>
+        </preConditions>
+        <renameColumn tableName="medication_administration"
+                      oldColumnName="dosing_instructions"
+                      newColumnName="dose_text"
+                      columnDataType="text"/>
     </changeSet>
 </databaseChangeLog>

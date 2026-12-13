@@ -5,7 +5,7 @@
 
 <hibernate-mapping package="org.openmrs.module.ipd.api.model">
 
-	<class name="MedicationAdministration" table="medication_administration">
+	<class name="org.openmrs.module.medicationadministration.model.MedicationAdministration" table="medication_administration">
 
 		<id name="medicationAdministrationId" type="int" column="medication_administration_id">
 			<generator class="identity" />
@@ -28,7 +28,7 @@
 		<many-to-one name="statusReason" class="org.openmrs.Concept" column="status_reason" />
 
 		<property name="administeredDateTime" type="java.util.Date" column="administered_date_time" />
-		<property name="dosingInstructions" type="java.lang.String" column="dosing_instructions" length="65535" />
+		<property name="dosingInstructions" type="java.lang.String" column="dose_text" length="65535" />
 		<property name="dose" type="java.lang.Double" column="dose" />
 
 		<many-to-one name="doseUnits" class="org.openmrs.Concept" column="dose_units" />
@@ -38,12 +38,12 @@
 		<!-- delete-orphan lets a FHIR PUT replace the performer list (removed rows are deleted). -->
 		<set name="performers" cascade="all, delete-orphan">
 			<key column="medication_administration_id" />
-			<one-to-many class="MedicationAdministrationPerformer" />
+			<one-to-many class="org.openmrs.module.medicationadministration.model.MedicationAdministrationPerformer" />
 		</set>
 
 		<set name="notes" cascade="all">
 			<key column="medication_administration_id" />
-			<one-to-many class="MedicationAdministrationNote" />
+			<one-to-many class="org.openmrs.module.medicationadministration.model.MedicationAdministrationNote" />
 		</set>
 
 		<!-- BaseFormRecordableOpenmrsData fields -->

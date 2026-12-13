@@ -31,7 +31,7 @@
 		<description>Able to delete Medication Administration</description>
 	</privilege>
 
-	<activator>org.openmrs.module.fhir2.apiext.MedicationAdministrationActivator</activator>
+	<activator>org.openmrs.module.medicationadministration.MedicationAdministrationActivator</activator>
 
 	<mappingFiles>
 		MedicationAdministration.hbm.xml

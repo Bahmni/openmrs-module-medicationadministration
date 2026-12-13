@@ -5,7 +5,7 @@
 
 <hibernate-mapping package="org.openmrs.module.ipd.api.model">
 
-	<class name="MedicationAdministrationNote" table="medication_administration_note">
+	<class name="org.openmrs.module.medicationadministration.model.MedicationAdministrationNote" table="medication_administration_note">
 
 		<id name="medicationAdministrationNoteId" type="int" column="medication_administration_note_id">
 			<generator class="identity" />
@@ -16,7 +16,7 @@
 		<many-to-one name="author" class="org.openmrs.Provider" column="author_id" />
 		<property name="recordedTime" type="java.util.Date" column="recorded_time" />
 		<property name="text" type="java.lang.String" column="text" length="65535" />
-		<many-to-one name="previousNote" class="MedicationAdministrationNote" column="previous_note_id" />
+		<many-to-one name="previousNote" class="org.openmrs.module.medicationadministration.model.MedicationAdministrationNote" column="previous_note_id" />
 		<many-to-one name="statusReason" class="org.openmrs.Concept" column="status_reason_concept_id" />
 
 		<!-- BaseOpenmrsData fields -->
