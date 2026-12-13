@@ -9,8 +9,8 @@
  */
 package org.openmrs.module.medicationadministration.api.dao.impl;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.util.Collections;
 import java.util.Date;
@@ -20,9 +20,9 @@ import java.util.Properties;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.openmrs.Provider;
 import org.openmrs.User;
 import org.openmrs.module.medicationadministration.model.MedicationAdministration;
@@ -35,7 +35,7 @@ public class MedicationAdministrationHibernateIntegrationTest {
 
 	private static SessionFactory sessionFactory;
 
-	@BeforeClass
+	@BeforeAll
 	public static void buildSessionFactory() throws Exception {
 		SimpleDriverDataSource dataSource = new SimpleDriverDataSource(
 		        new org.h2.Driver(),
@@ -69,7 +69,7 @@ public class MedicationAdministrationHibernateIntegrationTest {
 		sessionFactory = factoryBean.getObject();
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void closeSessionFactory() {
 		if (sessionFactory != null) {
 			sessionFactory.close();
@@ -119,8 +119,8 @@ public class MedicationAdministrationHibernateIntegrationTest {
 			session.clear();
 
 			MedicationAdministration retrieved = session.get(MedicationAdministration.class, savedId);
-			assertEquals("The replaced performer set must contain exactly one row",
-			    1, retrieved.getPerformers().size());
+			assertEquals(1, retrieved.getPerformers().size(),
+			    "The replaced performer set must contain exactly one row");
 			Integer reloadedPerformerId = retrieved.getPerformers().iterator().next()
 			        .getMedicationAdministrationPerformerId();
 			assertNotNull(reloadedPerformerId);
@@ -128,7 +128,7 @@ public class MedicationAdministrationHibernateIntegrationTest {
 			        .createSQLQuery("select count(*) from medication_administration_performer where "
 			                + "medication_administration_performer_id = " + originalPerformerId)
 			        .uniqueResult();
-			assertEquals("The orphaned performer row must have been deleted", 0, orphanCount.intValue());
+			assertEquals(0, orphanCount.intValue(), "The orphaned performer row must have been deleted");
 
 			tx.commit();
 		}
@@ -183,40 +183,35 @@ public class MedicationAdministrationHibernateIntegrationTest {
 			MedicationAdministration retrieved =
 			        session.get(MedicationAdministration.class, savedId);
 
-			assertNotNull("Reloaded entity must not be null", retrieved);
-			assertNotNull("UUID must have been auto-generated and persisted",
-			    retrieved.getUuid());
+			assertNotNull(retrieved, "Reloaded entity must not be null");
+			assertNotNull(retrieved.getUuid(), "UUID must have been auto-generated and persisted");
 			assertEquals(
-			    "Status enum must survive the COMPLETED → VARCHAR → COMPLETED round-trip",
 			    org.hl7.fhir.r4.model.MedicationAdministration.MedicationAdministrationStatus.COMPLETED,
-			    retrieved.getStatus());
-			assertEquals("Dose round-trip failed", 500.0, retrieved.getDose(), 0.001);
-			assertEquals("DosingInstructions round-trip failed",
-			    "Take with food", retrieved.getDosingInstructions());
+			    retrieved.getStatus(),
+			    "Status enum must survive the COMPLETED → VARCHAR → COMPLETED round-trip");
+			assertEquals(500.0, retrieved.getDose(), 0.001, "Dose round-trip failed");
+			assertEquals("Take with food", retrieved.getDosingInstructions(),
+			    "DosingInstructions round-trip failed");
 
-			assertNotNull("Performers collection must not be null after reload",
-			    retrieved.getPerformers());
-			assertEquals("Exactly one performer must be reloaded",
-			    1, retrieved.getPerformers().size());
+			assertNotNull(retrieved.getPerformers(), "Performers collection must not be null after reload");
+			assertEquals(1, retrieved.getPerformers().size(), "Exactly one performer must be reloaded");
 			MedicationAdministrationPerformer retrievedPerformer =
 			        retrieved.getPerformers().iterator().next();
-			assertNotNull("Performer PK must be assigned by the identity generator",
-			    retrievedPerformer.getMedicationAdministrationPerformerId());
-			assertEquals("Performer actor_id FK must match the stub provider id",
-			    Integer.valueOf(1), retrievedPerformer.getActor().getProviderId());
+			assertNotNull(retrievedPerformer.getMedicationAdministrationPerformerId(),
+			    "Performer PK must be assigned by the identity generator");
+			assertEquals(Integer.valueOf(1), retrievedPerformer.getActor().getProviderId(),
+			    "Performer actor_id FK must match the stub provider id");
 
-			assertNotNull("Notes collection must not be null after reload",
-			    retrieved.getNotes());
-			assertEquals("Exactly one note must be reloaded",
-			    1, retrieved.getNotes().size());
+			assertNotNull(retrieved.getNotes(), "Notes collection must not be null after reload");
+			assertEquals(1, retrieved.getNotes().size(), "Exactly one note must be reloaded");
 			MedicationAdministrationNote retrievedNote =
 			        retrieved.getNotes().iterator().next();
-			assertNotNull("Note PK must be assigned by the identity generator",
-			    retrievedNote.getMedicationAdministrationNoteId());
-			assertEquals("Note text must survive the round-trip",
-			    "Patient tolerated medication well", retrievedNote.getText());
-			assertEquals("Note author_id FK must match the stub provider id",
-			    Integer.valueOf(1), retrievedNote.getAuthor().getProviderId());
+			assertNotNull(retrievedNote.getMedicationAdministrationNoteId(),
+			    "Note PK must be assigned by the identity generator");
+			assertEquals("Patient tolerated medication well", retrievedNote.getText(),
+			    "Note text must survive the round-trip");
+			assertEquals(Integer.valueOf(1), retrievedNote.getAuthor().getProviderId(),
+			    "Note author_id FK must match the stub provider id");
 
 			tx.commit();
 		}

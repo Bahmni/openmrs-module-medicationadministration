@@ -9,13 +9,13 @@
  */
 package org.openmrs.module.medicationadministration.api.search.param;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertSame;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 import ca.uhn.fhir.rest.param.ReferenceAndListParam;
 import ca.uhn.fhir.rest.param.TokenAndListParam;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.openmrs.module.fhir2.FhirConstants;
 import org.openmrs.module.medicationadministration.api.MedicationAdministrationFhirConstants;
 import org.openmrs.module.fhir2.api.search.param.SearchParameterMap;

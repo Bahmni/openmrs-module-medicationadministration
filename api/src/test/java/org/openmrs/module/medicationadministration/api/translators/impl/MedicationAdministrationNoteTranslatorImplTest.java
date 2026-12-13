@@ -9,10 +9,10 @@
  */
 package org.openmrs.module.medicationadministration.api.translators.impl;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -21,8 +21,8 @@ import org.hl7.fhir.r4.model.Annotation;
 import org.hl7.fhir.r4.model.CodeableConcept;
 import org.hl7.fhir.r4.model.Extension;
 import org.hl7.fhir.r4.model.StringType;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.openmrs.Concept;
 import org.openmrs.api.ConceptService;
 import org.openmrs.module.medicationadministration.api.MedicationAdministrationFhirConstants;
@@ -46,7 +46,7 @@ public class MedicationAdministrationNoteTranslatorImplTest {
 
 	private ConceptService conceptService;
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		translator = new MedicationAdministrationNoteTranslatorImpl();
 		noteDao = mock(FhirMedicationAdministrationNoteDao.class);
