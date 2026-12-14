@@ -43,7 +43,7 @@ public class MedicationAdministrationSearchParamsTest {
 
 		assertSame(patient, paramOf(map, FhirConstants.PATIENT_REFERENCE_SEARCH_HANDLER));
 		assertSame(encounter, paramOf(map, FhirConstants.ENCOUNTER_REFERENCE_SEARCH_HANDLER));
-		assertSame(visit, paramOf(map, MedicationAdministrationSearchParams.VISIT_REFERENCE_SEARCH_HANDLER));
+		assertSame(visit, paramOf(map, MedicationAdministrationFhirConstants.VISIT_REFERENCE_SEARCH_HANDLER));
 		assertSame(request, paramOf(map, FhirConstants.MEDICATION_REQUEST_REFERENCE_SEARCH_HANDLER));
 		assertSame(medication, paramOf(map, FhirConstants.MEDICATION_REFERENCE_SEARCH_HANDLER));
 		assertSame(performer, paramOf(map, MedicationAdministrationFhirConstants.MEDICATION_ADMINISTRATION_PERFORMER_SEARCH_HANDLER));

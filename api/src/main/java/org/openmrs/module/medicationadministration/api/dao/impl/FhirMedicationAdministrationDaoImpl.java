@@ -32,7 +32,6 @@ import org.openmrs.module.fhir2.api.dao.impl.BaseFhirDao;
 import org.openmrs.module.fhir2.api.dao.internals.OpenmrsFhirCriteriaContext;
 import org.openmrs.module.fhir2.api.search.param.SearchParameterMap;
 import org.openmrs.module.medicationadministration.api.dao.FhirMedicationAdministrationDao;
-import org.openmrs.module.medicationadministration.api.search.param.MedicationAdministrationSearchParams;
 import org.openmrs.module.medicationadministration.model.MedicationAdministration;
 import org.openmrs.module.medicationadministration.api.util.PrivilegeConstants;
 import org.springframework.stereotype.Component;
@@ -95,7 +94,7 @@ public class FhirMedicationAdministrationDaoImpl extends BaseFhirDao<MedicationA
                         e -> getSearchQueryHelper().handleEncounterReference(criteriaContext,
                             (ReferenceAndListParam) e.getParam(), "e"));
                     break;
-                case MedicationAdministrationSearchParams.VISIT_REFERENCE_SEARCH_HANDLER:
+                case MedicationAdministrationFhirConstants.VISIT_REFERENCE_SEARCH_HANDLER:
                     // Custom visit parameter: MedicationAdministration has no visit field, so join
                     // through its encounter. Keeps the standard 'context' (Encounter) param intact.
                     From<?, ?> encounterJoin = criteriaContext.addJoin("encounter", "maEncounter");

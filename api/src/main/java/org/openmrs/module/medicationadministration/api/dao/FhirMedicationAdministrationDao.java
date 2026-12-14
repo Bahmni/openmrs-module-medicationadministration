@@ -10,8 +10,38 @@
 package org.openmrs.module.medicationadministration.api.dao;
 
 
+import org.jspecify.annotations.NonNull;
+import org.openmrs.annotation.Authorized;
 import org.openmrs.module.fhir2.api.dao.FhirDao;
+import org.openmrs.module.fhir2.api.search.param.SearchParameterMap;
+import org.openmrs.module.medicationadministration.api.util.PrivilegeConstants;
 import org.openmrs.module.medicationadministration.model.MedicationAdministration;
 
+import java.util.Collection;
+import java.util.List;
+
 public interface FhirMedicationAdministrationDao extends FhirDao<MedicationAdministration> {
+    @Override
+    @Authorized(PrivilegeConstants.EDIT_MEDICATION_ADMINISTRATION)
+    MedicationAdministration createOrUpdate(@NonNull MedicationAdministration medicationAdministration);
+
+    @Override
+    @Authorized(PrivilegeConstants.DELETE_MEDICATION_ADMINISTRATION)
+    MedicationAdministration delete(@NonNull String s);
+
+    @Override
+    @Authorized(PrivilegeConstants.GET_MEDICATION_ADMINISTRATIONS)
+    MedicationAdministration get(@NonNull String s);
+
+    @Override
+    @Authorized(PrivilegeConstants.GET_MEDICATION_ADMINISTRATIONS)
+    List<MedicationAdministration> get(@NonNull Collection<String> collection);
+
+    @Override
+    @Authorized(PrivilegeConstants.GET_MEDICATION_ADMINISTRATIONS)
+    List<MedicationAdministration> getSearchResults(@NonNull SearchParameterMap searchParameterMap);
+
+    @Override
+    @Authorized(PrivilegeConstants.GET_MEDICATION_ADMINISTRATIONS)
+    int getSearchResultsCount(@NonNull SearchParameterMap searchParameterMap);
 }

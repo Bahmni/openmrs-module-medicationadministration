@@ -188,21 +188,6 @@
         </sql>
     </changeSet>
 
-    <changeSet id="202312121625_add_concept_related_procedures" author="Bahmni">
-        <comment>Creates procedures for adding concepts and its reference source mappings</comment>
-        <sql>
-            DROP PROCEDURE IF EXISTS add_concept;
-            DROP PROCEDURE IF EXISTS add_concept_reference_map;
-        </sql>
-        <sqlFile splitStatements="false" path="AddConceptProcedure.sql"/>
-        <sqlFile splitStatements="false" path="AddConceptReferenceMapProcedure.sql"/>
-    </changeSet>
-
-    <changeSet id="202312121625_add_MA_related_concepts" author="Bahmni">
-        <comment>Creates MA status and performer function concepts and relevant reference source mappings</comment>
-        <sqlFile splitStatements="true" path="MedicationAdministrationStatusConcepts.sql"/>
-        <sqlFile splitStatements="true" path="MedicationAdministrationPerformerFunctionConcepts.sql"/>
-    </changeSet>
 
     <changeSet id="130820240756BAH4061" author="Bahmni">
         <dropForeignKeyConstraint baseTableName="medication_administration" constraintName="medication_administration_status_fk"/>
@@ -277,14 +262,45 @@
                                  referencedTableName="concept" referencedColumnNames="concept_id"/>
     </changeSet>
 
+    <changeSet id="202612141455-add-category-column" author="angshu">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="medication_administration" columnName="category_id"/>
+            </not>
+        </preConditions>
+        <comment>Add column for medication_administration category</comment>
+        <addColumn tableName="medication_administration">
+            <column name="category_id" type="int"/>
+        </addColumn>
+        <addForeignKeyConstraint baseTableName="medication_administration" baseColumnNames="category_id"
+                                 constraintName="medication_administration_category_id_fk"
+                                 referencedTableName="concept" referencedColumnNames="concept_id"/>
+    </changeSet>
+
     <changeSet id="202612121440-change-dosing-instructions-column-name" author="angshu" >
         <preConditions onFail="MARK_RAN">
             <tableExists tableName="medication_administration"/>
             <columnExists tableName="medication_administration" columnName="dosing_instructions"/>
         </preConditions>
+        <comment>Rename column for medication_administration dosing_instructions to dose_text</comment>
         <renameColumn tableName="medication_administration"
                       oldColumnName="dosing_instructions"
                       newColumnName="dose_text"
                       columnDataType="text"/>
+    </changeSet>
+   <!--
+    medication_administration.dose_text datatype was CLOB. We don't need such a long text of 4KB+
+    changing to varchar(1024) - which should be enough.
+    MedicationAdministration.dosage.text is for cases where the dosage administered is too complex to code.
+   -->
+    <changeSet id="202612142010-change-dose-text-column-datatype" author="angshu">
+        <comment>Change datatype for medication_administration.dose_text to varchar(1024)</comment>
+        <modifyDataType tableName="medication_administration"
+                        columnName="dose_text"
+                        newDataType="varchar(1024)"/>
+    </changeSet>
+
+    <changeSet id="202612142023-change-status-column-size" author="angshu">
+        <modifyDataType columnName="status" newDataType="varchar(50)" tableName="medication_administration"/>
     </changeSet>
 </databaseChangeLog>

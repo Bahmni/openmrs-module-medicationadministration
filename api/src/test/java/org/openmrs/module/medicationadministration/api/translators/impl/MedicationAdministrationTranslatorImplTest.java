@@ -16,9 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 import java.util.Collections;
 import java.util.HashSet;
@@ -158,13 +156,16 @@ public class MedicationAdministrationTranslatorImplTest {
 		translator.setMedicationReferenceTranslator(medicationReferenceTranslator);
 
 		org.hl7.fhir.r4.model.MedicationAdministration fhirResource = new org.hl7.fhir.r4.model.MedicationAdministration();
-		fhirResource.setMedication(new Reference("Medication/drug-uuid"));
+		Reference medicationReference = new Reference("Medication/drug-uuid");
+		fhirResource.setMedication(medicationReference);
 		fhirResource.setRequest(new Reference("MedicationRequest/order-uuid"));
 
 		MedicationAdministration medicationAdministration = translator.toOpenmrsType(fhirResource);
 
 		assertNull(medicationAdministration.getDrug());
-		verifyNoInteractions(medicationReferenceTranslator);
+		verify(medicationReferenceTranslator).toOpenmrsType(medicationReference);
+		//TODO change the test name
+		//verifyNoInteractions(medicationReferenceTranslator);
 	}
 
 	@Test

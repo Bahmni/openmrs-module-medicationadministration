@@ -140,6 +140,10 @@ public class MedicationAdministrationTranslatorImpl implements MedicationAdminis
 		fhirObject.getMeta().setLastUpdated(getLastUpdated(openmrsObject));
 		//medicationAdministration.getMeta().setVersionId(getVersionId(openmrsObject));
 
+		if (openmrsObject.getCategory() != null) {
+			fhirObject.setCategory(conceptTranslator.toFhirResource(openmrsObject.getCategory()));
+		}
+
 		return fhirObject;
 	}
 
@@ -177,9 +181,9 @@ public class MedicationAdministrationTranslatorImpl implements MedicationAdminis
 		if (fhirObject.hasPerformer()) {
 			Set<MedicationAdministrationPerformer> performers = new HashSet<>();
 			for (org.hl7.fhir.r4.model.MedicationAdministration.MedicationAdministrationPerformerComponent performerComponent : fhirObject.getPerformer()) {
-				Object obj = medicationAdministrationPerformerTranslator.toOpenmrsType(performerComponent);
-				if (obj != null) {
-					performers.add((MedicationAdministrationPerformer) obj);
+				MedicationAdministrationPerformer performer = medicationAdministrationPerformerTranslator.toOpenmrsType(performerComponent);
+				if (performer != null) {
+					performers.add(performer);
 				}
 			}
 			// The performers set uses cascade="all, delete-orphan", so the persistent collection must
@@ -195,13 +199,26 @@ public class MedicationAdministrationTranslatorImpl implements MedicationAdminis
 		if (fhirObject.hasRequest()) {
 			openmrsObject.setDrugOrder(medicationRequestReferenceTranslator.toOpenmrsType(fhirObject.getRequest()));
 		}
+		//TODO verify - why not pass category and check on that basis?
+		// This is quite common in clinical context - e.g. Generic vs. Brand / Formulary Substitution / Strength Adaptation
+		// where a drug maybe either substituted (e.g. a generic drug was ordered) or two 250mg is given instead of 500mg
+		// also in FHIR MedicationAdministration.medication is a mandatory field.
+		// if ipd or any other implementation must validate the drugs to be same - then it should be done as part of validation
+		// not at the translator
+
 		// Only an adhoc administration (no MedicationRequest) stores its own drug. For a scheduled
 		// administration medication[x] is derived from the order, so it must not be persisted back
 		// onto the administration; medication[x] may also be a CodeableConcept, which cannot be
 		// resolved to an OpenMRS Drug.
-		if (fhirObject.hasMedicationReference() && !fhirObject.hasRequest()) {
+//		if (fhirObject.hasMedicationReference() && !fhirObject.hasRequest()) {
+//			openmrsObject.setDrug(medicationReferenceTranslator.toOpenmrsType(fhirObject.getMedicationReference()));
+//		}
+		if (fhirObject.hasMedicationReference()) {
 			openmrsObject.setDrug(medicationReferenceTranslator.toOpenmrsType(fhirObject.getMedicationReference()));
+		} else if (openmrsObject.getDrugOrder() != null) {
+			openmrsObject.setDrug(openmrsObject.getDrugOrder().getDrug());
 		}
+
 		if (fhirObject.hasDosage()) {
 			org.hl7.fhir.r4.model.MedicationAdministration.MedicationAdministrationDosageComponent dosage = fhirObject.getDosage();
 			if (dosage.hasDose()) {
@@ -221,12 +238,16 @@ public class MedicationAdministrationTranslatorImpl implements MedicationAdminis
 		if (fhirObject.hasNote()) {
 			Set<MedicationAdministrationNote> medicationAdministrationNotes = new HashSet<>();
 			for (org.hl7.fhir.r4.model.Annotation annotation : fhirObject.getNote()) {
-				Object obj = medicationAdministrationNoteTranslator.toOpenmrsType(annotation);
-				if (obj != null) {
-					medicationAdministrationNotes.add((MedicationAdministrationNote) obj);
+				MedicationAdministrationNote administrationNote = medicationAdministrationNoteTranslator.toOpenmrsType(annotation);
+				if (administrationNote != null) {
+					medicationAdministrationNotes.add(administrationNote);
 				}
 			}
 			openmrsObject.setNotes(medicationAdministrationNotes);
+		}
+
+		if (fhirObject.hasCategory()) {
+			openmrsObject.setCategory(conceptTranslator.toOpenmrsType(fhirObject.getCategory()));
 		}
 		return openmrsObject;
 

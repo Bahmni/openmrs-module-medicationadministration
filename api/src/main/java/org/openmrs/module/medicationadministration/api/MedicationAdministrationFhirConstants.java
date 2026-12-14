@@ -20,6 +20,12 @@ public class MedicationAdministrationFhirConstants {
 
 	public static final String NOTE_AMENDMENT_REASON_EXTENSION_URL = "http://fhir.openmrs.org/ext/ipd/note/amendment-reason";
 
+	/**
+	 * Custom search handler key for the non-standard {@code visit} search parameter. OpenMRS
+	 * MedicationAdministration has no visit field, so the handler joins through encounter.visit.
+	 */
+	public static final String VISIT_REFERENCE_SEARCH_HANDLER = "medicationAdministration.visit";
+
 
 	public static final String SP_ENCOUNTER = "encounter";
 

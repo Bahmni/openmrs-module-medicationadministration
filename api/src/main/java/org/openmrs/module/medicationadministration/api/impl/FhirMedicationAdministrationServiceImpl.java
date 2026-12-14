@@ -28,9 +28,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
+import javax.transaction.Transactional;
+
 @Component
 @Setter(AccessLevel.PACKAGE)
 @Getter(AccessLevel.PROTECTED)
+@Transactional
 public class FhirMedicationAdministrationServiceImpl extends BaseFhirService<MedicationAdministration, org.openmrs.module.medicationadministration.model.MedicationAdministration> implements FhirMedicationAdministrationService {
 	
 	@Autowired
@@ -64,7 +67,6 @@ public class FhirMedicationAdministrationServiceImpl extends BaseFhirService<Med
 			if (medicationAdministration.getUuid() == null) {
 				medicationAdministration.setUuid(FhirUtils.newUuid());
 			}
-
 			return this.getTranslator().toFhirResource(this.getDao().createOrUpdate(medicationAdministration));
 		}
 	}
@@ -77,7 +79,6 @@ public class FhirMedicationAdministrationServiceImpl extends BaseFhirService<Med
 		} else {
 			updatedObject = this.getTranslator().toOpenmrsType(updatedResource);
 		}
-
 		this.validateObject(updatedObject);
 		return this.translator.toFhirResource(this.getDao().createOrUpdate(updatedObject));
 	}

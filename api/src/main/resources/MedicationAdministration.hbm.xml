@@ -59,6 +59,7 @@
 		<property name="dateVoided" type="java.util.Date" column="date_voided" />
 		<property name="voidReason" type="java.lang.String" column="void_reason" length="255" />
 
+		<many-to-one name="category" class="org.openmrs.Concept" column="category_id" />
 	</class>
 
 </hibernate-mapping>

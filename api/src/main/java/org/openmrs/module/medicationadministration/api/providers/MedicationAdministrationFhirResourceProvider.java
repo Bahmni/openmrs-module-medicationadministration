@@ -19,7 +19,6 @@ import ca.uhn.fhir.rest.server.exceptions.InvalidRequestException;
 import ca.uhn.fhir.rest.server.exceptions.ResourceNotFoundException;
 import lombok.Setter;
 import org.hl7.fhir.instance.model.api.IBaseResource;
-import org.hl7.fhir.r4.model.CodeableConcept;
 import org.hl7.fhir.r4.model.Encounter;
 import org.hl7.fhir.r4.model.IdType;
 import org.hl7.fhir.r4.model.Medication;
@@ -58,7 +57,7 @@ public class MedicationAdministrationFhirResourceProvider implements IResourcePr
         if (medicationAdministration == null) {
             throw new ResourceNotFoundException("Could not find MedicationAdministration with Id " + id.getIdPart());
         }
-        return applyCategory(medicationAdministration);
+        return medicationAdministration;
     }
 
     @Create
@@ -68,13 +67,8 @@ public class MedicationAdministrationFhirResourceProvider implements IResourcePr
     }
 
     /**
-     * PUT is restricted to adhoc (category=emergency) administrations and follows FHIR replace
-     * semantics: the scalar fields and the performer list are replaced by the body. Notes are an
-     * audit trail and are not modified by PUT; they are appended only through the PATCH amend-note
-     * flow, so a GET/edit/PUT round trip does not duplicate them. The legacy REST endpoint
-     * ({@code PUT /ipd/adhocMedicationAdministrations/{uuid}}) keeps its append-only behaviour.
-     * Deliberate difference from the REST endpoint: that one has no privilege check; this one requires
-     * the same privilege as adhoc create (EDIT_ADHOC_MEDICATION_TASKS) so access is not widened.
+     * In IPD Context, any restriction in terms of update should leverage the service layer
+     * and not introduce any logic based on context.
      */
     @Update
     public MethodOutcome updateMedicationAdministration(@IdParam IdType id, @ResourceParam MedicationAdministration resource) {
@@ -100,37 +94,19 @@ public class MedicationAdministrationFhirResourceProvider implements IResourcePr
         if (resource.hasRequest()) {
             throw new InvalidRequestException("Only adhoc (category=emergency) medication administrations can be updated");
         }
-        //TODO: this should be through custom validation as part of service validate()
-        //requirePrivilege(PrivilegeConstants.EDIT_ADHOC_MEDICATION_TASKS);
         MedicationAdministration existing = medicationAdministrationService.get(id.getIdPart());
         if (existing == null) {
             throw new ResourceNotFoundException("Could not find MedicationAdministration with Id " + id.getIdPart());
         }
-
-        //TODO: this should be through custom validation as part of service validate()
-//        if (!isEmergency(existing)) {
-//            throw new InvalidRequestException("Only adhoc (category=emergency) medication administrations can be updated");
-//        }
-        //TODO: Should this be a mandatory check? why only in update scenario? for emergency alone?
-        // if only for update and for emergency category, then it should be part of service validation
-//        MedicationAdministrationRequest request = requestMapper.toRequest(resource);
-//        if (request.getProviders() == null || request.getProviders().isEmpty()
-//                || request.getProviders().get(0).getProviderUuid() == null) {
-//            throw new InvalidRequestException("MedicationAdministration.performer.actor (Practitioner/<uuid>) is required for category=emergency");
-//        }
-        //TODO IPD Specific. Not sure why existing pattern for the service layer would not work.
-//        MedicationAdministration updated = callService(
-//                () -> ipdMedicationAdministrationService.replaceAdhocMedicationAdministration(id.getIdPart(), request));
-//        return FhirProviderUtils.buildUpdate(applyCategory(updated));
         resource.setId(id);
         return FhirProviderUtils.buildUpdate(medicationAdministrationService.update(id.getIdPart(), resource));
     }
 
     /**
-     * JSON Patch limited to appending amendment notes: {@code [{"op":"add","path":"/note/-","value":<Annotation>}]}.
-     * Each note goes through the existing amendNote logic (lock check, server-computed previousNote,
-     * statusReason from the amendment-reason extension, author from authorReference). A client-sent
-     * previous-note-id is validated against the server's latest note (409 when stale), never trusted.
+     * Default implementation of PATCH request.
+     * IPD module may apply specific validation as part of patch process in service.
+     * alternatively, allow register of patch request inspectors in provider and validate before service delegation.
+     * for example, IPD can check whether the resource is for IPD context and enforce any checks
      */
     @Patch
     public MethodOutcome patchMedicationAdministration(@IdParam IdType id, PatchTypeEnum patchType,
@@ -142,51 +118,14 @@ public class MedicationAdministrationFhirResourceProvider implements IResourcePr
             throw new InvalidRequestException("Only JSON Patch (application/json-patch+json) is supported");
         }
         //TODO: to be in service layer and also @authorized can be used
-        //requirePrivilege(PrivilegeConstants.EDIT_MEDICATION_ADMINISTRATION);
         if (medicationAdministrationService.get(id.getIdPart()) == null) {
             throw new ResourceNotFoundException("Could not find MedicationAdministration with Id " + id.getIdPart());
         }
 
-        //TODO: IPD Specific. to be refactored and if any specific restriction and operation
-        // is needed, to be done as part of patch process in service.
-        // alternatively, allow register of patch request inspectors in provider and validate before service delegation.
-        // for example, IPD can check whether the resource is for IPD context and enforce any checks
-
-//        List<MedicationAdministrationNoteRequest> noteRequests = parseNoteAppendOperations(body);
-//        for (int i = 0; i < noteRequests.size(); i++) {
-//            MedicationAdministrationNoteRequest noteRequest = noteRequests.get(i);
-//            try {
-//                ipdMedicationAdministrationService.amendNote(id.getIdPart(), noteRequest);
-//            } catch (AmendmentConflictException e) {
-//                throw new ResourceVersionConflictException(e.getMessage());
-//            } catch (APIException e) {
-//                throw new InvalidRequestException(e.getMessage());
-//            }
-//        }
         MedicationAdministration updated = medicationAdministrationService.patch(id.getIdPart(), patchType, body, requestDetails);
         return FhirProviderUtils.buildPatch(updated);
-        //return FhirProviderUtils.buildPatch(applyCategory(updated));
     }
 
-    /**
-     * An administration is adhoc/emergency when it has no MedicationRequest ({@code request}); that is
-     * exactly the legacy rule behind Slot ServiceType EMERGENCY_MEDICATION_REQUEST (drugOrder == null),
-     * so no Slot lookup is needed.
-     */
-    private boolean isEmergency(MedicationAdministration resource) {
-        return !resource.hasRequest();
-    }
-
-    /** Sets the derived category (emergency) unless the resource already carries one. */
-    MedicationAdministration applyCategory(MedicationAdministration resource) {
-        if (resource != null && !resource.hasCategory() && isEmergency(resource)) {
-            CodeableConcept category = new CodeableConcept();
-            //category.addCoding().setCode(IPDFhirConstants.MEDICATION_ADMIN_CATEGORY_EMERGENCY);
-            category.addCoding().setCode("emergency");
-            resource.setCategory(category);
-        }
-        return resource;
-    }
 
     @Delete
     @SuppressWarnings("unused")

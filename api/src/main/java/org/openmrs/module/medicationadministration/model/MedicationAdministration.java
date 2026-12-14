@@ -56,6 +56,8 @@ public class MedicationAdministration extends BaseFormRecordableOpenmrsData {
 
 	private Concept site;
 
+	private Concept category;
+
 	private Set<MedicationAdministrationNote> notes;
 
 
@@ -215,4 +217,11 @@ public class MedicationAdministration extends BaseFormRecordableOpenmrsData {
 		return hash;
 	}
 
+    public Concept getCategory() {
+        return category;
+    }
+
+    public void setCategory(Concept category) {
+        this.category = category;
+    }
 }
