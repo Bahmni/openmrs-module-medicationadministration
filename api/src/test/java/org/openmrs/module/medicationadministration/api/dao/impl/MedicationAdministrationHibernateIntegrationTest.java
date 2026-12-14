@@ -168,7 +168,7 @@ public class MedicationAdministrationHibernateIntegrationTest {
 			    org.hl7.fhir.r4.model.MedicationAdministration.MedicationAdministrationStatus.COMPLETED);
 			medAdmin.setAdministeredDateTime(new Date());
 			medAdmin.setDose(500.0);
-			medAdmin.setDosingInstructions("Take with food");
+			medAdmin.setDoseText("Take with food");
 			medAdmin.setPerformers(new HashSet<>(Collections.singleton(performer)));
 			medAdmin.setNotes(new HashSet<>(Collections.singleton(note)));
 			medAdmin.setCreator(creator);
@@ -190,7 +190,7 @@ public class MedicationAdministrationHibernateIntegrationTest {
 			    retrieved.getStatus(),
 			    "Status enum must survive the COMPLETED → VARCHAR → COMPLETED round-trip");
 			assertEquals(500.0, retrieved.getDose(), 0.001, "Dose round-trip failed");
-			assertEquals("Take with food", retrieved.getDosingInstructions(),
+			assertEquals("Take with food", retrieved.getDoseText(),
 			    "DosingInstructions round-trip failed");
 
 			assertNotNull(retrieved.getPerformers(), "Performers collection must not be null after reload");

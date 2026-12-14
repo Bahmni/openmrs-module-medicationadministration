@@ -46,7 +46,7 @@ public class MedicationAdministration extends BaseFormRecordableOpenmrsData {
 
 	private Date administeredDateTime;
 
-	private String dosingInstructions;
+	private String doseText;
 
 	private Double dose;
 
@@ -158,12 +158,12 @@ public class MedicationAdministration extends BaseFormRecordableOpenmrsData {
 		this.dose = dose;
 	}
 
-	public String getDosingInstructions() {
-		return dosingInstructions;
+	public String getDoseText() {
+		return doseText;
 	}
 
-	public void setDosingInstructions(String dosingInstructions) {
-		this.dosingInstructions = dosingInstructions;
+	public void setDoseText(String doseText) {
+		this.doseText = doseText;
 	}
 
 	public Concept getDoseUnits() {

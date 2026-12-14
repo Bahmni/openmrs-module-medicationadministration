@@ -196,7 +196,7 @@ public class MedicationAdministrationFhirResourceProvider implements IResourcePr
     }
 
     /**
-     * Note: To keep inline with IPD, Date is for now a DateParam instead of DateRangeParam.
+     * TODO: To check from IPD, Date is for now a DateRangeParam instead of DateParam.
      * Needs to be refactored in IPD search first
      * @param patientReference
      * @param contextReference

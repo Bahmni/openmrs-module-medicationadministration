@@ -28,7 +28,7 @@
 		<many-to-one name="statusReason" class="org.openmrs.Concept" column="status_reason" />
 
 		<property name="administeredDateTime" type="java.util.Date" column="administered_date_time" />
-		<property name="dosingInstructions" type="java.lang.String" column="dose_text" length="65535" />
+		<property name="doseText" type="java.lang.String" column="dose_text" length="1024" />
 		<property name="dose" type="java.lang.Double" column="dose" />
 
 		<many-to-one name="doseUnits" class="org.openmrs.Concept" column="dose_units" />

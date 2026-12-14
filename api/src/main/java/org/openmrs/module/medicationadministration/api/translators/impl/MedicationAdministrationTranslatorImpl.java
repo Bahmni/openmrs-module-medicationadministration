@@ -126,8 +126,8 @@ public class MedicationAdministrationTranslatorImpl implements MedicationAdminis
 		if (openmrsObject.getSite() != null) {
 			dosage.setSite(conceptTranslator.toFhirResource(openmrsObject.getSite()));
 		}
-		if (!StringUtils.isEmpty(openmrsObject.getDosingInstructions())) {
-			dosage.setText(openmrsObject.getDosingInstructions());
+		if (!StringUtils.isEmpty(openmrsObject.getDoseText())) {
+			dosage.setText(openmrsObject.getDoseText());
 		}
 		fhirObject.setDosage(dosage);
 
@@ -215,7 +215,7 @@ public class MedicationAdministrationTranslatorImpl implements MedicationAdminis
 				openmrsObject.setSite(conceptTranslator.toOpenmrsType(dosage.getSite()));
 			}
 			if (dosage.hasText()) {
-				openmrsObject.setDosingInstructions(dosage.getText());
+				openmrsObject.setDoseText(dosage.getText());
 			}
 		}
 		if (fhirObject.hasNote()) {
