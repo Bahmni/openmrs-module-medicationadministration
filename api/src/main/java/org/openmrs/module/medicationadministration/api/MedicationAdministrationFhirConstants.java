@@ -10,23 +10,21 @@
 package org.openmrs.module.medicationadministration.api;
 
 public class MedicationAdministrationFhirConstants {
-	
+	public static final String FHIR_NAMESPACE_EXTENSION_BASE = "http://fhir.openmrs.org/ext";
+
 	private MedicationAdministrationFhirConstants() {
 	}
 
 	public static final String MEDICATION_ADMINISTRATION_PERFORMER_SEARCH_HANDLER = "medicationAdministration.performer.search.handler";
 
-	public static final String NOTE_PREVIOUS_NOTE_ID_EXTENSION_URL = "http://fhir.openmrs.org/ext/ipd/note/previous-note-id";
+	public static final String NOTE_PREVIOUS_NOTE_ID_EXTENSION_URL = FHIR_NAMESPACE_EXTENSION_BASE + "/medication-administration-note/previous-note-id";
 
-	public static final String NOTE_AMENDMENT_REASON_EXTENSION_URL = "http://fhir.openmrs.org/ext/ipd/note/amendment-reason";
+	public static final String NOTE_AMENDMENT_REASON_EXTENSION_URL = FHIR_NAMESPACE_EXTENSION_BASE + "/medication-administration-note/amendment-reason";
 
 	/**
 	 * Custom search handler key for the non-standard {@code visit} search parameter. OpenMRS
 	 * MedicationAdministration has no visit field, so the handler joins through encounter.visit.
 	 */
 	public static final String VISIT_REFERENCE_SEARCH_HANDLER = "medicationAdministration.visit";
-
-
-	public static final String SP_ENCOUNTER = "encounter";
 
 }

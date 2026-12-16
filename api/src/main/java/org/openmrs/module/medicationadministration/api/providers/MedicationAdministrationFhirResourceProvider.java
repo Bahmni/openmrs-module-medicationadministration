@@ -17,6 +17,7 @@ import ca.uhn.fhir.rest.param.*;
 import ca.uhn.fhir.rest.server.IResourceProvider;
 import ca.uhn.fhir.rest.server.exceptions.InvalidRequestException;
 import ca.uhn.fhir.rest.server.exceptions.ResourceNotFoundException;
+import com.oracle.truffle.api.Option;
 import lombok.Setter;
 import org.hl7.fhir.instance.model.api.IBaseResource;
 import org.hl7.fhir.r4.model.Encounter;
@@ -148,7 +149,7 @@ public class MedicationAdministrationFhirResourceProvider implements IResourcePr
     @Search
     public IBundleProvider searchMedicationAdministrations(
             @OptionalParam(name = MedicationAdministration.SP_PATIENT, chainWhitelist = { "" }, targetTypes = Patient.class) ReferenceAndListParam patientReference,
-            @OptionalParam(name = MedicationAdministrationFhirConstants.SP_ENCOUNTER, chainWhitelist = { "" }, targetTypes = Encounter.class) ReferenceAndListParam contextReference,
+            @OptionalParam(name = MedicationAdministration.SP_CONTEXT, chainWhitelist = { "" }, targetTypes = Encounter.class) ReferenceAndListParam contextReference,
             @OptionalParam(name = MedicationAdministration.SP_STATUS) TokenAndListParam status,
             @OptionalParam(name = MedicationAdministration.SP_REQUEST, chainWhitelist = {
                     "" }, targetTypes = MedicationRequest.class) ReferenceAndListParam medicationRequestReference,
