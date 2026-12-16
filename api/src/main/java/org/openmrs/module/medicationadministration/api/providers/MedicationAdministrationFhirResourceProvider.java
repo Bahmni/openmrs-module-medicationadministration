@@ -130,7 +130,7 @@ public class MedicationAdministrationFhirResourceProvider implements IResourcePr
 
     @Delete
     @SuppressWarnings("unused")
-    public OperationOutcome deleteDocumentReference(@IdParam @Nonnull IdType id) {
+    public OperationOutcome deleteMedicationAdministration(@IdParam @Nonnull IdType id) {
         medicationAdministrationService.delete(id.getIdPart());
         return FhirProviderUtils.buildDeleteR4();
     }
