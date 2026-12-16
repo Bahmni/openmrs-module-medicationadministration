@@ -199,20 +199,7 @@ public class MedicationAdministrationTranslatorImpl implements MedicationAdminis
 		if (fhirObject.hasRequest()) {
 			openmrsObject.setDrugOrder(medicationRequestReferenceTranslator.toOpenmrsType(fhirObject.getRequest()));
 		}
-		//TODO verify - why not pass category and check on that basis?
-		// This is quite common in clinical context - e.g. Generic vs. Brand / Formulary Substitution / Strength Adaptation
-		// where a drug maybe either substituted (e.g. a generic drug was ordered) or two 250mg is given instead of 500mg
-		// also in FHIR MedicationAdministration.medication is a mandatory field.
-		// if ipd or any other implementation must validate the drugs to be same - then it should be done as part of validation
-		// not at the translator
 
-		// Only an adhoc administration (no MedicationRequest) stores its own drug. For a scheduled
-		// administration medication[x] is derived from the order, so it must not be persisted back
-		// onto the administration; medication[x] may also be a CodeableConcept, which cannot be
-		// resolved to an OpenMRS Drug.
-//		if (fhirObject.hasMedicationReference() && !fhirObject.hasRequest()) {
-//			openmrsObject.setDrug(medicationReferenceTranslator.toOpenmrsType(fhirObject.getMedicationReference()));
-//		}
 		if (fhirObject.hasMedicationReference()) {
 			openmrsObject.setDrug(medicationReferenceTranslator.toOpenmrsType(fhirObject.getMedicationReference()));
 		} else if (openmrsObject.getDrugOrder() != null) {

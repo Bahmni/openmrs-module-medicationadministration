@@ -90,10 +90,7 @@ public class MedicationAdministrationFhirResourceProvider implements IResourcePr
             throw new InvalidRequestException("MedicationAdministration.subject (Patient/<uuid>) is required");
         }
         if (!resource.hasMedicationReference()) {
-            throw new InvalidRequestException("MedicationAdministration.medicationReference (Medication/<drugUuid>) is required for category=emergency");
-        }
-        if (resource.hasRequest()) {
-            throw new InvalidRequestException("Only adhoc (category=emergency) medication administrations can be updated");
+            throw new InvalidRequestException("MedicationAdministration.medicationReference (Medication/<drugUuid>) is required");
         }
         MedicationAdministration existing = medicationAdministrationService.get(id.getIdPart());
         if (existing == null) {
