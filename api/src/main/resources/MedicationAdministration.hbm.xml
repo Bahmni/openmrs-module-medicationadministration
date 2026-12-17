@@ -13,7 +13,7 @@
 
 		<property name="uuid" type="java.lang.String" column="uuid" length="38" unique="true" not-null="true" />
 
-		<many-to-one name="patient" class="org.openmrs.Patient" column="patient_id" />
+		<many-to-one name="patient" class="org.openmrs.Patient" column="patient_id" not-null="true"/>
 		<many-to-one name="encounter" class="org.openmrs.Encounter" column="encounter_id" />
 		<many-to-one name="drug" class="org.openmrs.Drug" column="drug_id" />
 		<many-to-one name="drugOrder" class="org.openmrs.DrugOrder" column="drug_order_id" />
@@ -27,7 +27,7 @@
 
 		<many-to-one name="statusReason" class="org.openmrs.Concept" column="status_reason" />
 
-		<property name="administeredDateTime" type="java.util.Date" column="administered_date_time" />
+		<property name="administeredDateTime" type="java.util.Date" column="administered_date_time" not-null="true"/>
 		<property name="doseText" type="java.lang.String" column="dose_text" length="1024" />
 		<property name="dose" type="java.lang.Double" column="dose" />
 

@@ -15,13 +15,16 @@ import static org.openmrs.module.fhir2.api.translators.impl.FhirTranslatorUtils.
 import javax.annotation.Nonnull;
 
 
+import ca.uhn.fhir.rest.server.exceptions.InvalidRequestException;
 import lombok.AccessLevel;
 import lombok.Setter;
 import org.apache.commons.lang3.StringUtils;
 import org.hl7.fhir.r4.model.Coding;
 import org.hl7.fhir.r4.model.DateTimeType;
 import org.hl7.fhir.r4.model.SimpleQuantity;
+import org.openmrs.DrugOrder;
 import org.openmrs.Encounter;
+import org.openmrs.Patient;
 import org.openmrs.module.fhir2.api.translators.*;
 import org.openmrs.module.fhir2.api.translators.impl.MedicationQuantityCodingTranslatorImpl;
 import org.openmrs.module.medicationadministration.api.translators.MedicationAdministrationNoteTranslator;
@@ -40,6 +43,9 @@ import java.util.Set;
 @Component
 @Setter(AccessLevel.PACKAGE)
 public class MedicationAdministrationTranslatorImpl implements MedicationAdministrationTranslator {
+
+	public static final String ERROR_INVALID_PATIENT_REFERENCE = "Invalid Patient reference";
+	public static final String ERROR_INVALID_REQUEST_REFERENCE = "Invalid MedicationRequest reference";
 
 	@Autowired
 	private PatientReferenceTranslator patientReferenceTranslator;
@@ -173,7 +179,11 @@ public class MedicationAdministrationTranslatorImpl implements MedicationAdminis
 			openmrsObject.setStatusReason(conceptTranslator.toOpenmrsType(fhirObject.getStatusReason().get(0)));
 		}
 		if (fhirObject.hasSubject()) {
-			openmrsObject.setPatient(patientReferenceTranslator.toOpenmrsType(fhirObject.getSubject()));
+			Patient patient = patientReferenceTranslator.toOpenmrsType(fhirObject.getSubject());
+			if (patient == null) {
+				throw new InvalidRequestException(ERROR_INVALID_PATIENT_REFERENCE);
+			}
+			openmrsObject.setPatient(patient);
 		}
 		if (fhirObject.hasContext()) {
 			openmrsObject.setEncounter(encounterReferenceTranslator.toOpenmrsType(fhirObject.getContext()));
@@ -197,7 +207,11 @@ public class MedicationAdministrationTranslatorImpl implements MedicationAdminis
 		}
 
 		if (fhirObject.hasRequest()) {
-			openmrsObject.setDrugOrder(medicationRequestReferenceTranslator.toOpenmrsType(fhirObject.getRequest()));
+			DrugOrder drugOrder = medicationRequestReferenceTranslator.toOpenmrsType(fhirObject.getRequest());
+			if (drugOrder == null) {
+				throw new InvalidRequestException(ERROR_INVALID_REQUEST_REFERENCE);
+			}
+			openmrsObject.setDrugOrder(drugOrder);
 		}
 
 		if (fhirObject.hasMedicationReference()) {

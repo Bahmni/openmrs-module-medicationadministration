@@ -303,4 +303,20 @@
     <changeSet id="202612142023-change-status-column-size" author="angshu">
         <modifyDataType columnName="status" newDataType="varchar(50)" tableName="medication_administration"/>
     </changeSet>
+
+    <changeSet id="202612171022-medication-administration-patient-not-null" author="angshu">
+        <addNotNullConstraint
+                tableName="medication_administration"
+                columnName="patient_id"
+                columnDataType="int"
+                constraintName="medication_administraiton_not_nullable_patient_ck" />
+    </changeSet>
+
+    <changeSet id="202612171023-medication-administration-administered-date-time-not-null" author="angshu">
+        <addNotNullConstraint
+                tableName="medication_administration"
+                columnName="administered_date_time"
+                columnDataType="datetime"
+                constraintName="medication_administraiton_not_nullable_administered_date_time_ck" />
+    </changeSet>
 </databaseChangeLog>

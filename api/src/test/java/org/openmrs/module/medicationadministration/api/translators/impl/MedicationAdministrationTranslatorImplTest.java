@@ -51,12 +51,15 @@ public class MedicationAdministrationTranslatorImplTest {
 
 	private MedicationQuantityCodingTranslatorImpl quantityCodingTranslator;
 
+	private MedicationRequestReferenceTranslator medicationRequestReferenceTranslator;
+
 	@BeforeEach
 	public void setup() {
 		translator = new MedicationAdministrationTranslatorImpl();
+		medicationRequestReferenceTranslator = mock(MedicationRequestReferenceTranslator.class);
 		quantityCodingTranslator = mock(MedicationQuantityCodingTranslatorImpl.class);
 		translator.setQuantityCodingTranslator(quantityCodingTranslator);
-		translator.setMedicationRequestReferenceTranslator(mock(MedicationRequestReferenceTranslator.class));
+		translator.setMedicationRequestReferenceTranslator(medicationRequestReferenceTranslator);
 	}
 
 	@Test
@@ -159,7 +162,7 @@ public class MedicationAdministrationTranslatorImplTest {
 		Reference medicationReference = new Reference("Medication/drug-uuid");
 		fhirResource.setMedication(medicationReference);
 		fhirResource.setRequest(new Reference("MedicationRequest/order-uuid"));
-
+		when(medicationRequestReferenceTranslator.toOpenmrsType(any())).thenReturn(new DrugOrder());
 		MedicationAdministration medicationAdministration = translator.toOpenmrsType(fhirResource);
 
 		assertNull(medicationAdministration.getDrug());
