@@ -38,9 +38,8 @@
 	<properties>
 		<openmrsPlatformVersion>2.8.9</openmrsPlatformVersion>
 		<springVersion>5.3.30</springVersion>
-		<junitVersion>4.13</junitVersion>
-		<hamcrestVersion>1.3</hamcrestVersion>
-		<mockitoVersion>3.5.11</mockitoVersion>
+		<junitVersion>5.11.4</junitVersion>
+		<mockitoVersion>4.11.0</mockitoVersion>
 		<argLine>-Xmx1024m</argLine>
 		<jacocoVersion>0.8.12</jacocoVersion>
 		<lombokVersion>1.18.30</lombokVersion>
@@ -198,17 +197,11 @@
 				<type>pom</type>
 				<scope>test</scope>
 			</dependency>
-			<!-- Junit Test dependencies -->
+			<!-- JUnit Jupiter test dependency (version managed by openmrs-test / openmrs parent) -->
 			<dependency>
-				<groupId>junit</groupId>
-				<artifactId>junit</artifactId>
+				<groupId>org.junit.jupiter</groupId>
+				<artifactId>junit-jupiter</artifactId>
 				<version>${junitVersion}</version>
-				<exclusions>
-					<exclusion>
-						<groupId>org.hamcrest</groupId>
-						<artifactId>hamcrest-core</artifactId>
-					</exclusion>
-				</exclusions>
 				<scope>test</scope>
 			</dependency>
 
@@ -217,12 +210,6 @@
 				<groupId>org.mockito</groupId>
 				<artifactId>mockito-core</artifactId>
 				<version>${mockitoVersion}</version>
-				<exclusions>
-					<exclusion>
-						<groupId>org.hamcrest</groupId>
-						<artifactId>hamcrest-core</artifactId>
-					</exclusion>
-				</exclusions>
 				<scope>test</scope>
 			</dependency>
 

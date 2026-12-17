@@ -1,0 +1,56 @@
+{
+  "resourceType": "MedicationAdministration",
+  "status": "completed",
+  "context": {
+    "reference": "<Replace from test>"
+  },
+  "medicationReference": {
+    "reference": "Medication/05ec820a-d297-44e3-be6e-698531d9dd3f",
+    "type": "Medication",
+    "display": "Aspirin"
+  },
+  "subject": {
+    "reference": "Patient/5946f880-b197-400b-9caa-a3c661d23041",
+    "type": "Patient",
+    "display": "John Doe"
+  },
+  "category": {
+    "coding": [
+      {
+        "code": "0903c607-b320-4506-8ab9-7b44c6ffb740",
+        "display": "Emergency"
+      }
+    ]
+  },
+  "effectiveDateTime": "2026-12-14T10:31:05+00:00",
+  "performer": [
+    {
+      "actor": {
+        "reference": "Practitioner/c2299800-cca9-11e0-9572-0800200c9a66",
+        "display": "Test"
+      }
+    }
+  ],
+  "dosage": {
+    "text": "1 Tablet given after lunch",
+    "route": {
+      "coding": [
+        {
+          "code": "10b5eace-ba8a-4ca5-9b80-ae8158bcd991",
+          "display": "Oral Route"
+        }
+      ]
+    },
+    "dose": {
+      "value": 1.0,
+      "unit": "Tablet",
+      "system": "http://snomed.info/sct",
+      "code": "385055001"
+    }
+  },
+  "note": [
+    {
+      "text": "Administered with water; patient tolerated well."
+    }
+  ]
+}
